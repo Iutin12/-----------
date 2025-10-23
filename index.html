@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pen Pro — изысканная ручка в стиле Apple с точным письмом и премиальными материалами." />
+    <title>Pen Pro — Apple Style Landing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-background" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <header class="global-nav" data-animate>
+      <div class="nav-container">
+        <div class="logo">PenPro</div>
+        <nav>
+          <a href="#design">Дизайн</a>
+          <a href="#performance">Производительность</a>
+          <a href="#features">Особенности</a>
+          <a href="#buy">Купить</a>
+        </nav>
+        <div class="cta">Купить</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="buy">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-gradient"></div>
+          <div class="hero-orbit"></div>
+        </div>
+        <div class="hero-text" data-animate>
+          <h1>Pen Pro</h1>
+          <p>Невероятная точность. Абсолютный стиль. Ручка, созданная для вдохновения.</p>
+          <div class="cta-group">
+            <a class="btn primary" href="#buy">Купить</a>
+            <a class="btn secondary" href="#features">Подробнее</a>
+          </div>
+        </div>
+        <div class="hero-image" data-animate data-parallax data-parallax-speed="0.35">
+          <div class="pen">
+            <div class="pen-core"></div>
+            <div class="pen-clip"></div>
+            <div class="pen-gloss"></div>
+          </div>
+          <div class="pen-trail"></div>
+        </div>
+      </section>
+
+      <section class="section" id="design" data-animate>
+        <div class="section-content">
+          <h2>Сверхтонкий дизайн</h2>
+          <p>
+            Pen Pro создан из цельного алюминия и покрыт микрополировкой для
+            идеального ощущения в руках. Трехгранный профиль и магнитное крепление
+            гарантируют, что ручка всегда будет рядом.
+          </p>
+        </div>
+        <div class="section-image shadow gradient-blue" data-parallax data-parallax-speed="0.18"></div>
+      </section>
+
+      <section class="section reverse" id="performance" data-animate>
+        <div class="section-content">
+          <h2>Пишет быстрее мыслей</h2>
+          <p>
+            Новая система SoftFlow обеспечивает плавность письма на любой бумаге,
+            в то время как прецизионный стержень UltraInk обеспечивает идеальную
+            линию без пропусков.
+          </p>
+        </div>
+        <div class="section-image shadow gradient-purple" data-parallax data-parallax-speed="0.22"></div>
+      </section>
+
+      <section class="features" id="features" data-animate>
+        <h2>Всё, что вам нужно</h2>
+        <div class="feature-grid">
+          <div class="feature-card" data-animate>
+            <h3>12-часовой запас чернил</h3>
+            <p>Пишите весь день без подзарядки — просто замените картридж UltraInk.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <h3>Поддержка гравировки</h3>
+            <p>Персонализируйте свою Pen Pro гравировкой с двух сторон.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <h3>Интеллектуальный баланс</h3>
+            <p>Отрегулированный центр тяжести обеспечивает точность в каждом движении.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <h3>Экологичные материалы</h3>
+            <p>Корпус выполнен из переработанного алюминия на 75%.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section" data-animate>
+        <div class="cta-card" data-animate>
+          <h2>Pen Pro</h2>
+          <p>От 2990 ₽</p>
+          <a class="btn primary" href="#buy">Выбрать ручку</a>
+          <div class="cta-orb" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content" data-animate>
+        <p>© 2024 PenPro. Создано вдохновением Apple.</p>
+        <div class="footer-links">
+          <a href="#">Конфиденциальность</a>
+          <a href="#">Условия использования</a>
+          <a href="#">Поддержка</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const animatedElements = document.querySelectorAll('[data-animate]');
+      const parallaxElements = document.querySelectorAll('[data-parallax]');
+      const prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const supportsObserver = 'IntersectionObserver' in window;
+
+      if (!prefersReducedMotion && supportsObserver) {
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.25,
+          }
+        );
+
+        animatedElements.forEach(el => {
+          el.classList.add('reveal');
+        });
+
+        requestAnimationFrame(() => {
+          animatedElements.forEach(el => observer.observe(el));
+        });
+      } else {
+        animatedElements.forEach(el => {
+          el.classList.add('in-view');
+        });
+      }
+
+      if (!prefersReducedMotion) {
+        const root = document.documentElement;
+        let ticking = false;
+
+        const handleScroll = () => {
+          const scrollY = window.scrollY || window.pageYOffset;
+          const docHeight = document.body.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0;
+          root.style.setProperty('--scroll-progress', progress.toFixed(3));
+
+          parallaxElements.forEach(el => {
+            const speed = parseFloat(el.dataset.parallaxSpeed || '0.2');
+            const rect = el.getBoundingClientRect();
+            const offset = rect.top * speed * -1;
+            el.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`);
+          });
+
+          document.body.classList.toggle('is-scrolled', scrollY > 40);
+          ticking = false;
+        };
+
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(handleScroll);
+          }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        handleScroll();
+      }
+    </script>
+  </body>
+</html>
